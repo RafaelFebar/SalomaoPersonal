@@ -40,7 +40,7 @@ const SideBar = ({ aberto, onFechar }) => {
     <div className={`menu-lateral${aberto ? ' is-aberto' : ''}`} aria-hidden={!aberto}>
       <div className="menu-lateral__fundo" onClick={onFechar} />
 
-      <aside id="menu-lateral" className="menu-lateral__painel" role="dialog" aria-modal="true" aria-label="Menu">
+      <aside id="menu-lateral" className="menu-lateral__painel" role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent>
         <div className="menu-lateral__topo">
           <Logo tom="claro" />
           <button ref={fecharRef} type="button" className="menu-lateral__fechar" onClick={onFechar}>

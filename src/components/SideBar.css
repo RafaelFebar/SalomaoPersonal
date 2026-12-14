@@ -29,14 +29,21 @@
   position: absolute;
   top: 0;
   right: 0;
-  bottom: 0;
   display: flex;
   flex-direction: column;
   width: min(480px, 100%);
-  padding: 28px clamp(24px, 3vw, 40px) 32px;
+  height: 100%;
+  height: 100dvh;
+  padding:
+    calc(28px + env(safe-area-inset-top))
+    max(clamp(24px, 3vw, 40px), env(safe-area-inset-right))
+    calc(32px + env(safe-area-inset-bottom))
+    clamp(24px, 3vw, 40px);
   background: var(--color-ink);
   color: var(--color-white);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   transform: translateX(100%);
   transition: transform 0.7s var(--ease-out);
 }
@@ -233,5 +240,30 @@
 @media (max-width: 480px) {
   .menu-lateral__info {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Telas baixas (celular com as barras do navegador): o botão precisa caber sem rolar */
+@media (max-height: 760px) and (max-width: 1024px) {
+  .menu-lateral__nav {
+    margin: clamp(16px, 3.5vh, 32px) 0 24px;
+  }
+
+  .menu-lateral__nav a {
+    padding: clamp(8px, 1.6dvh, 14px) 0;
+  }
+
+  .menu-lateral__texto {
+    font-size: clamp(24px, 4.6dvh, 34px);
+  }
+
+  .menu-lateral__rodape {
+    gap: 18px;
+  }
+}
+
+@media (max-height: 680px) and (max-width: 1024px) {
+  .menu-lateral__info {
+    display: none;
   }
 }

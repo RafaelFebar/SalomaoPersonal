@@ -365,7 +365,7 @@ const Formulario = () => {
                 ))}
               </dl>
 
-              <div className="formulario__acoes formulario__anima">
+              <div className="formulario__acoes formulario__acoes--resumo formulario__anima">
                 <button type="button" className="formulario__voltar" onClick={voltar}>
                   <LuArrowLeft aria-hidden="true" /> Voltar
                 </button>

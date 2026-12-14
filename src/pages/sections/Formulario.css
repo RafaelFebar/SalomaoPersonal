@@ -552,7 +552,7 @@
 
 @media (max-width: 1000px) {
   .formulario__grade {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .formulario__cabecalho {
@@ -577,5 +577,20 @@
 
   .formulario__dica {
     display: none;
+  }
+
+  .formulario__acoes--resumo {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .formulario__acoes--resumo .formulario__voltar {
+    align-self: center;
+  }
+
+  .formulario__acoes--resumo .botao {
+    justify-content: space-between;
+    padding-left: 22px;
+    letter-spacing: 0.12em;
   }
 }

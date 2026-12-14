@@ -90,7 +90,7 @@ body::after {
 .container {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 var(--container-pad);
+  padding: 0 max(var(--container-pad), env(safe-area-inset-right)) 0 max(var(--container-pad), env(safe-area-inset-left));
 }
 
 .section {

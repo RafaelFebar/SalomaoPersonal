@@ -5,6 +5,7 @@
   left: 0;
   right: 0;
   z-index: 50;
+  padding-top: env(safe-area-inset-top);
   color: var(--color-white);
   transition:
     transform 0.6s var(--ease-out),

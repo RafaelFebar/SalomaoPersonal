@@ -60,8 +60,8 @@
   flex-direction: column;
   justify-content: space-between;
   width: 100%;
-  padding-top: 120px;
-  padding-bottom: 64px;
+  padding-top: calc(120px + env(safe-area-inset-top));
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
 }
 
 /* ── Topo ── */
@@ -112,7 +112,7 @@
 /* ==================== RESPONSIVE ==================== */
 @media (min-width: 1025px) {
   .banner__conteudo {
-    padding-top: 152px;
+    padding-top: calc(152px + env(safe-area-inset-top));
   }
 
   .banner__topo {
