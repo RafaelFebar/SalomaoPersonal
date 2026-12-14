@@ -1,0 +1,158 @@
+/* ==================== BOTÃO ==================== */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 10px 10px 28px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+/* Texto que rola para cima no hover: o pseudo-elemento repete o texto logo abaixo. */
+.botao__texto {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.botao__texto > span,
+.botao__texto::after {
+  display: block;
+  transition: transform var(--transition-mid);
+}
+
+.botao__texto::after {
+  content: attr(data-texto);
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+.botao:hover .botao__texto > span,
+.botao:hover .botao__texto::after {
+  transform: translateY(-100%);
+}
+
+.botao__icone {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 18px;
+  transition: transform var(--transition-mid), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.botao:hover .botao__icone {
+  transform: rotate(45deg);
+}
+
+.botao:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 4px;
+}
+
+/* ── Variantes ── */
+.botao--primario {
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+.botao--primario .botao__icone {
+  background: var(--color-white);
+  color: var(--color-orange);
+}
+
+.botao--primario:hover {
+  background: var(--color-ink);
+}
+
+.botao--escuro {
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.botao--escuro .botao__icone {
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+.botao--escuro:hover {
+  background: var(--color-orange);
+}
+
+.botao--escuro:hover .botao__icone {
+  background: var(--color-white);
+  color: var(--color-orange);
+}
+
+.botao--claro {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.botao--claro .botao__icone {
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+.botao--claro:hover {
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+.botao--claro:hover .botao__icone {
+  background: var(--color-white);
+  color: var(--color-orange);
+}
+
+.botao--sucesso,
+.botao--sucesso:hover {
+  background: var(--color-success);
+  color: var(--color-white);
+}
+
+.botao--sucesso .botao__icone,
+.botao--sucesso:hover .botao__icone {
+  background: var(--color-white);
+  color: var(--color-success);
+  transform: none;
+  animation: botao-confirmar 0.5s var(--ease-out);
+}
+
+@keyframes botao-confirmar {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@media (min-width: 1025px) {
+  .botao {
+    gap: 18px;
+    padding: 12px 12px 12px 34px;
+    font-size: 14px;
+  }
+
+  .botao__icone {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao--sucesso .botao__icone {
+    animation: none;
+  }
+
+  .botao__texto > span,
+  .botao__texto::after,
+  .botao__icone {
+    transition: none;
+  }
+}

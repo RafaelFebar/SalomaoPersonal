@@ -1,0 +1,240 @@
+/* ==================== CABEÇALHO ==================== */
+.cabecalho {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  color: var(--color-white);
+  transition:
+    transform 0.6s var(--ease-out),
+    background-color var(--transition-mid),
+    color var(--transition-mid),
+    box-shadow var(--transition-mid);
+}
+
+.cabecalho.is-solido {
+  background: rgba(246, 245, 242, 0.94);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--color-line);
+  color: var(--color-ink);
+}
+
+.cabecalho.is-escondido {
+  transform: translateY(-100%);
+}
+
+.cabecalho__interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 84px;
+  transition: height var(--transition-mid);
+}
+
+.cabecalho.is-solido .cabecalho__interno {
+  height: 72px;
+}
+
+.cabecalho__logo {
+  color: inherit;
+}
+
+.cabecalho__logo:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 6px;
+}
+
+.cabecalho__acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Link discreto: só aparece depois do banner, que já tem o botão principal */
+.cabecalho__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity var(--transition-mid), transform var(--transition-mid), color var(--transition-fast);
+}
+
+.cabecalho__cta.is-visivel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.cabecalho__cta::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  right: 4px;
+  bottom: 2px;
+  height: 1px;
+  background: var(--color-orange);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--transition-mid);
+}
+
+.cabecalho__cta:hover {
+  color: var(--color-orange);
+}
+
+.cabecalho__cta:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.cabecalho__cta:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 4px;
+}
+
+.cabecalho__cta-ponto {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-orange);
+}
+
+.cabecalho__cta-ponto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-orange);
+  animation: cta-pulso 2s var(--ease-out) infinite;
+}
+
+@keyframes cta-pulso {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(2.8); opacity: 0; }
+}
+
+/* ── Botão do menu ── */
+.cabecalho__menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: inherit;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.cabecalho__menu:hover {
+  border-color: var(--color-orange);
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+.cabecalho__menu:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+.cabecalho__menu-icone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  width: 20px;
+}
+
+.cabecalho__menu-icone span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transition: width var(--transition-mid);
+}
+
+.cabecalho__menu-icone span:last-child {
+  width: 60%;
+}
+
+.cabecalho__menu:hover .cabecalho__menu-icone span:last-child {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecalho,
+  .cabecalho__interno {
+    transition: none;
+  }
+
+  .cabecalho__cta-ponto::after {
+    animation: none;
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (min-width: 1025px) {
+  .cabecalho__interno {
+    height: 112px;
+  }
+
+  .cabecalho.is-solido .cabecalho__interno {
+    height: 90px;
+  }
+
+  .cabecalho__acoes {
+    gap: 28px;
+  }
+
+  .cabecalho__cta,
+  .cabecalho__menu {
+    font-size: 14px;
+  }
+
+  .cabecalho__cta-ponto {
+    width: 9px;
+    height: 9px;
+  }
+
+  .cabecalho__menu {
+    gap: 16px;
+    height: 58px;
+    padding: 0 26px;
+  }
+
+  .cabecalho__menu-icone {
+    width: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .cabecalho__cta {
+    display: none;
+  }
+
+  .cabecalho__interno {
+    height: 72px;
+  }
+}
+
+@media (max-width: 400px) {
+  .cabecalho__menu-texto {
+    display: none;
+  }
+}

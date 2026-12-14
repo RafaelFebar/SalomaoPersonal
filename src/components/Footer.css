@@ -1,0 +1,161 @@
+/* ==================== RODAPÉ ==================== */
+.rodape {
+  position: relative;
+  z-index: 0;
+  padding-top: clamp(64px, 8vw, 112px);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow: hidden;
+}
+
+/* Efeito cortina: a página sobe e revela o rodapé por baixo. Só quando ele cabe inteiro na tela. */
+@media (min-width: 901px) and (min-height: 760px) {
+  .rodape {
+    position: sticky;
+    bottom: 0;
+  }
+}
+
+.rodape__grade {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 48px;
+}
+
+.rodape__marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.rodape__titulo {
+  margin-bottom: 20px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-orange);
+}
+
+.rodape__coluna ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.rodape__coluna a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-ink);
+  transition: color var(--transition-fast);
+}
+
+.rodape__coluna a svg {
+  font-size: 17px;
+  color: var(--color-orange);
+}
+
+.rodape__coluna a:hover {
+  color: var(--color-orange);
+}
+
+/* ── Base ── */
+.rodape__base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: clamp(56px, 7vw, 96px);
+  padding-top: 24px;
+  padding-bottom: 28px;
+  border-top: 1px solid var(--color-line);
+  font-size: 13px;
+}
+
+.rodape__copy {
+  color: var(--color-muted);
+}
+
+.rodape__dev,
+.rodape__topo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-ink);
+  transition: color var(--transition-fast);
+}
+
+.rodape__dev svg {
+  font-size: 15px;
+  color: var(--color-success);
+}
+
+.rodape__dev:hover,
+.rodape__topo:hover {
+  color: var(--color-orange);
+}
+
+.rodape__topo svg {
+  transition: transform var(--transition-mid);
+}
+
+.rodape__topo:hover svg {
+  transform: translateY(-3px);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (min-width: 1025px) {
+  .rodape__grade {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    column-gap: clamp(56px, 7vw, 128px);
+  }
+
+  .rodape__marca {
+    align-self: center;
+  }
+
+  .rodape__titulo {
+    font-size: 14px;
+  }
+
+  .rodape__coluna ul {
+    gap: 14px;
+    font-size: 18px;
+  }
+
+  .rodape__base,
+  .rodape__dev,
+  .rodape__topo {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .rodape__grade {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .rodape__marca {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .rodape__grade {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 24px;
+  }
+
+  .rodape__base {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,35 @@
+.odometer {
+  display: block;
+  line-height: 1;
+}
+
+.odometer__inner {
+  display: flex;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+.odometer__janela {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.odometer__tira {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.odometer__tira > span {
+  display: block;
+  height: 1em;
+  text-align: center;
+}
+
+.odometer__extra {
+  font-size: 0.42em;
+  font-weight: 400;
+  margin-top: 0.12em;
+  color: var(--color-orange);
+}

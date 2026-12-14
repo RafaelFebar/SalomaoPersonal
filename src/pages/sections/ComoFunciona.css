@@ -1,0 +1,360 @@
+/* ==================== COMO FUNCIONA ==================== */
+.como {
+  --como-linha: rgba(255, 255, 255, 0.12);
+  --como-texto: rgba(255, 255, 255, 0.62);
+
+  position: relative;
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+/* ── Layout empilhado (celular e movimento reduzido) ── */
+.como__trilho {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: calc(var(--section-pad) * 0.6) var(--container-pad) var(--section-pad);
+}
+
+.como__intro {
+  max-width: 560px;
+  margin-bottom: 80px;
+}
+
+.como__titulo {
+  margin: 32px 0 28px;
+  font-size: clamp(56px, 8vw, 136px);
+  text-transform: uppercase;
+}
+
+.como__titulo .accent {
+  text-transform: lowercase;
+  font-size: 1.05em;
+}
+
+.como__texto-intro {
+  max-width: 40ch;
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--como-texto);
+}
+
+.como__dica {
+  display: none;
+}
+
+.como__etapas {
+  position: relative;
+  padding-left: 44px;
+}
+
+.como__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 88px;
+}
+
+.como__linha {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--como-linha);
+}
+
+.como__linha-progresso {
+  position: absolute;
+  inset: 0;
+  background: var(--color-orange);
+  transform-origin: top center;
+}
+
+.como__etapa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.como__etapa-topo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.como__contador {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--como-texto);
+}
+
+.como__icone {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--como-linha);
+  border-radius: 50%;
+  font-size: 22px;
+  color: var(--color-orange);
+}
+
+/* ── Número gigante: contorno + preenchimento revelado ── */
+.como__numero {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-title);
+  font-stretch: 75%;
+  font-weight: 900;
+  font-size: clamp(120px, 22vw, 200px);
+  line-height: 0.82;
+}
+
+.como__numero-contorno {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+}
+
+.como__numero-cheio {
+  position: absolute;
+  inset: 0;
+  color: var(--color-orange);
+}
+
+.como__etapa-corpo {
+  max-width: 520px;
+}
+
+.como__etapa-titulo {
+  font-size: clamp(36px, 4.4vw, 72px);
+  text-transform: uppercase;
+}
+
+.como__etapa-titulo .accent {
+  text-transform: lowercase;
+  font-size: 1.06em;
+}
+
+.como__etapa-texto {
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--como-texto);
+}
+
+.como__itens {
+  margin-top: 28px;
+  border-top: 1px solid var(--como-linha);
+}
+
+.como__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--como-linha);
+  font-size: 14px;
+  color: var(--color-white);
+}
+
+.como__item::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  background: var(--color-orange);
+}
+
+.como__progresso {
+  display: none;
+}
+
+/* ── Layout horizontal (desktop, ativado via JS) ── */
+.como--horizontal {
+  height: 100vh;
+}
+
+.como--horizontal .como__trilho {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.como--horizontal .como__intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 42vw;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding: 0 5vw 0 max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
+}
+
+.como--horizontal .como__dica {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 56px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.como--horizontal .como__dica svg {
+  font-size: 16px;
+  color: var(--color-orange);
+  animation: comoDica 1.8s var(--ease-out) infinite;
+}
+
+.como--horizontal .como__etapas {
+  height: 100%;
+  padding-left: 0;
+}
+
+.como--horizontal .como__lista {
+  flex-direction: row;
+  gap: 0;
+  height: 100%;
+}
+
+.como--horizontal .como__linha {
+  display: none;
+}
+
+.como--horizontal .como__etapa {
+  justify-content: space-between;
+  gap: 0;
+  width: min(58vw, 860px);
+  height: 100%;
+  padding: 14vh 4.5vw 16vh;
+  border-left: 1px solid var(--como-linha);
+}
+
+.como--horizontal .como__numero {
+  font-size: clamp(160px, 26vh, 280px);
+}
+
+.como--horizontal .como__progresso {
+  display: block;
+  position: absolute;
+  left: max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
+  right: max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
+  bottom: 6vh;
+  height: 1px;
+  background: var(--como-linha);
+}
+
+.como__progresso-barra {
+  display: block;
+  height: 100%;
+  background: var(--color-orange);
+  transform-origin: left center;
+}
+
+@keyframes comoDica {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (min-width: 1025px) {
+  .como__texto-intro {
+    font-size: 21px;
+  }
+
+  .como__contador,
+  .como--horizontal .como__dica {
+    font-size: 15px;
+  }
+
+  .como__etapa-texto {
+    font-size: 20px;
+  }
+
+  .como__item {
+    padding: 16px 0;
+    font-size: 18px;
+  }
+
+  .como--horizontal .como__intro {
+    width: 44vw;
+    padding-right: 7vw;
+  }
+
+  .como--horizontal .como__titulo {
+    font-size: clamp(64px, 5.6vw, 104px);
+  }
+
+  .como--horizontal .como__etapa {
+    width: min(60vw, 940px);
+    padding: 11vh 6vw 14vh;
+  }
+
+  .como--horizontal .como__progresso {
+    bottom: 4vh;
+  }
+
+  .como--horizontal .como__etapa-corpo {
+    max-width: 580px;
+  }
+}
+
+/* Desktop com pouca altura: etapa mais compacta para não encostar na barra */
+@media (min-width: 1025px) and (max-height: 820px) {
+  .como--horizontal .como__etapa {
+    padding: 8vh 6vw 10vh;
+  }
+
+  .como--horizontal .como__numero {
+    font-size: clamp(96px, 20vh, 160px);
+  }
+
+  .como--horizontal .como__etapa-titulo {
+    font-size: clamp(36px, 7vh, 60px);
+  }
+
+  .como--horizontal .como__etapa-texto {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  .como--horizontal .como__itens {
+    margin-top: 18px;
+  }
+
+  .como--horizontal .como__item {
+    padding: 10px 0;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .como__intro {
+    margin-bottom: 64px;
+  }
+
+  .como__etapas {
+    padding-left: 28px;
+  }
+
+  .como__lista {
+    gap: 72px;
+  }
+
+  .como__icone {
+    width: 48px;
+    height: 48px;
+    font-size: 19px;
+  }
+}

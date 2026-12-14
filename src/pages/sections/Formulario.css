@@ -1,0 +1,581 @@
+/* ==================== FORMULÁRIO ==================== */
+.formulario {
+  --form-linha: rgba(255, 255, 255, 0.12);
+  --form-texto: rgba(255, 255, 255, 0.62);
+
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.formulario__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+/* ── Cabeçalho ── */
+.formulario__cabecalho {
+  position: sticky;
+  top: 120px;
+}
+
+.formulario__titulo {
+  margin: 24px 0 24px;
+  font-size: clamp(52px, 6.4vw, 112px);
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.formulario__titulo .accent {
+  text-transform: lowercase;
+  font-size: 1.05em;
+}
+
+.formulario__intro {
+  max-width: 38ch;
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--form-texto);
+}
+
+.formulario__contato {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--form-linha);
+}
+
+.formulario__contato-titulo {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-orange);
+}
+
+.formulario__contato a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  color: var(--color-white);
+  transition: color var(--transition-fast);
+}
+
+.formulario__contato a svg {
+  font-size: 18px;
+  color: var(--color-orange);
+}
+
+.formulario__contato a:hover {
+  color: var(--color-orange);
+}
+
+/* ── Palco ── */
+.formulario__palco {
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+  padding: clamp(28px, 4vw, 56px);
+  border: 1px solid var(--form-linha);
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(238, 90, 36, 0.1), transparent 60%),
+    rgba(255, 255, 255, 0.02);
+  outline: none;
+}
+
+.formulario__progresso {
+  padding-bottom: 18px;
+  margin-bottom: clamp(36px, 4.5vw, 56px);
+  border-bottom: 1px solid var(--form-linha);
+}
+
+.formulario__contador {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.formulario__contador span {
+  color: var(--form-texto);
+}
+
+.formulario__passo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.formulario__pergunta {
+  font-size: clamp(32px, 3.6vw, 56px);
+  font-weight: 800;
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.formulario__pergunta .accent {
+  text-transform: lowercase;
+  font-size: 1.08em;
+}
+
+.formulario__opcional {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 18px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-orange);
+  border-radius: 999px;
+  background: rgba(238, 90, 36, 0.14);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-orange);
+}
+
+.formulario__opcional::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.formulario__resposta {
+  margin-top: 40px;
+}
+
+/* ── Campos de texto ── */
+.formulario__campo {
+  width: 100%;
+  padding: 12px 0 16px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 300;
+  color: var(--color-white);
+  caret-color: var(--color-orange);
+  outline: none;
+  resize: none;
+  transition: border-color var(--transition-fast);
+}
+
+.formulario__campo::placeholder {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.formulario__campo:focus {
+  border-bottom-color: var(--color-orange);
+}
+
+/* ── Estado e cidade ── */
+.formulario__local {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 28px;
+}
+
+.formulario__select {
+  position: relative;
+}
+
+.formulario__select select {
+  padding-right: 36px;
+  appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.formulario__select select:has(option[value='']:checked) {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.formulario__select select:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.formulario__select option {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.formulario__select svg {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  font-size: 20px;
+  color: var(--color-orange);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+/* ── Opções ── */
+.formulario__opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.formulario__opcao {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--form-linha);
+  font-size: 16px;
+  text-align: left;
+  color: var(--color-white);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.formulario__opcao:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.formulario__opcao:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+.formulario__opcao.is-escolhida {
+  border-color: var(--color-orange);
+  background: rgba(238, 90, 36, 0.14);
+}
+
+.formulario__opcao-letra {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--form-texto);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.formulario__opcao.is-escolhida .formulario__opcao-letra {
+  border-color: var(--color-orange);
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+.formulario__opcao-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.formulario__opcao-texto small {
+  font-size: 13px;
+  color: var(--form-texto);
+}
+
+.formulario__erro {
+  min-height: 24px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--color-orange);
+}
+
+/* ── Etapas (progresso) ── */
+.formulario__etapas {
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.formulario__etapas-lista {
+  display: grid;
+  grid-template-columns: repeat(var(--etapas), 1fr);
+  gap: 6px;
+  list-style: none;
+}
+
+.formulario__etapa button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 20px;
+}
+
+.formulario__etapa button:disabled {
+  cursor: default;
+}
+
+.formulario__etapa button:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+.formulario__etapa-barra {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--form-linha);
+  overflow: hidden;
+  transition: transform var(--transition-fast);
+}
+
+.formulario__etapa-barra::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.formulario__etapa.is-feita .formulario__etapa-barra::after {
+  background: var(--color-orange);
+  transform: scaleX(1);
+}
+
+.formulario__etapa.is-feita button:hover .formulario__etapa-barra {
+  transform: scaleY(1.6);
+}
+
+.formulario__etapa.is-atual .formulario__etapa-barra::after {
+  background: var(--color-white);
+  transform: scaleX(1);
+  animation: etapa-encher 0.9s var(--ease-out);
+}
+
+@keyframes etapa-encher {
+  from { transform: scaleX(0); }
+}
+
+.formulario__etapas-info {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--form-texto);
+}
+
+/* ── Ações ── */
+.formulario__acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.formulario__etapas + .formulario__acoes {
+  margin-top: 0;
+}
+
+.formulario__voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--form-texto);
+  transition: color var(--transition-fast);
+}
+
+.formulario__voltar:hover {
+  color: var(--color-white);
+}
+
+.formulario__avancar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-left: auto;
+}
+
+.formulario__dica {
+  font-size: 13px;
+  color: var(--form-texto);
+}
+
+/* Atalhos de teclado só fazem sentido com teclado físico */
+@media (hover: none), (pointer: coarse) {
+  .formulario__dica {
+    display: none;
+  }
+}
+
+.formulario .botao:hover .botao__icone {
+  transform: translateX(3px);
+}
+
+.formulario .botao--primario:hover {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+/* ── Resumo ── */
+.formulario__resumo-texto {
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--form-texto);
+}
+
+.formulario__resumo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  margin-top: 32px;
+}
+
+.formulario__resumo-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--form-linha);
+}
+
+.formulario__resumo-item dt {
+  grid-column: 1;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-orange);
+}
+
+.formulario__resumo-item dd {
+  grid-column: 1;
+  font-size: 15px;
+  color: var(--color-white);
+  overflow-wrap: anywhere;
+}
+
+.formulario__editar {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 12px;
+  color: var(--form-texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast);
+}
+
+.formulario__editar:hover {
+  color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formulario__etapa.is-atual .formulario__etapa-barra::after {
+    animation: none;
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (min-width: 1025px) {
+  .formulario__intro {
+    font-size: 21px;
+  }
+
+  .formulario__contato-titulo,
+  .formulario__contador,
+  .formulario__voltar,
+  .formulario__etapas-info {
+    font-size: 15px;
+  }
+
+  .formulario__contato a {
+    font-size: 20px;
+  }
+
+  .formulario__contato a svg {
+    font-size: 22px;
+  }
+
+  .formulario__opcional {
+    font-size: 13px;
+  }
+
+  .formulario__opcao {
+    padding: 18px 20px;
+    font-size: 19px;
+  }
+
+  .formulario__opcao-letra {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .formulario__opcao-texto small {
+    font-size: 16px;
+  }
+
+  .formulario__erro {
+    font-size: 16px;
+  }
+
+  .formulario__dica,
+  .formulario__editar {
+    font-size: 15px;
+  }
+
+  .formulario__resumo-texto {
+    font-size: 19px;
+  }
+
+  .formulario__resumo-item dt {
+    font-size: 13px;
+  }
+
+  .formulario__resumo-item dd {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .formulario__grade {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario__cabecalho {
+    position: static;
+  }
+
+  .formulario__contato {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .formulario__palco {
+    min-height: 460px;
+  }
+
+  .formulario__opcoes,
+  .formulario__resumo,
+  .formulario__local {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario__dica {
+    display: none;
+  }
+}

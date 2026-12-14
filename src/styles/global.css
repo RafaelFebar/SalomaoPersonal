@@ -1,0 +1,213 @@
+/* ==================== VARIABLES ==================== */
+:root {
+  /* Colors */
+  --color-white: #ffffff;
+  --color-paper: #f6f5f2;
+  --color-ink: #0e0e0e;
+  --color-graphite: #1e252b;
+  --color-muted: #6b6b6b;
+  --color-line: rgba(14, 14, 14, 0.12);
+  --color-orange: #ee5a24;
+  --color-success: #1f9d55;
+
+  /* Typography */
+  --font-title: 'Archivo', sans-serif;
+  --font-accent: 'Instrument Serif', serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Layout */
+  --container-max: 1320px;
+  --container-pad: 40px;
+  --section-pad: 160px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.25s var(--ease-out);
+  --transition-mid: 0.5s var(--ease-out);
+}
+
+/* ==================== RESET ==================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ==================== GRAIN ==================== */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==================== SELECTION ==================== */
+::selection {
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+/* ==================== LAYOUT ==================== */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+
+.section {
+  position: relative;
+  padding: calc(var(--section-pad) * 0.6) 0 var(--section-pad);
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+p {
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+
+.accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+  letter-spacing: 0;
+  color: var(--color-orange);
+}
+
+/* ==================== SECTION LABEL ==================== */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.section-label__index {
+  color: var(--color-muted);
+}
+
+/* ==================== BARRA (anilhas do logo) ==================== */
+.barra {
+  width: 44px;
+  height: 18px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.barra--direita {
+  transform: scaleX(-1);
+}
+
+.barra__eixo {
+  fill: var(--color-ink);
+}
+
+.barra__anilha {
+  fill: var(--color-orange);
+}
+
+.section-label--escuro {
+  color: var(--color-white);
+}
+
+.section-label--escuro .section-label__index {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.section-label--escuro .barra__eixo {
+  fill: var(--color-white);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  :root {
+    --section-pad: 120px;
+    --container-pad: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-pad: 88px;
+    --container-pad: 20px;
+  }
+}
+
+/* Desktop: textos de apoio maiores e conteúdo mais largo em telas grandes */
+@media (min-width: 1025px) {
+  .section-label {
+    gap: 18px;
+    font-size: 15px;
+  }
+
+  .barra {
+    width: 58px;
+    height: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 1520px;
+    --container-pad: 56px;
+  }
+}

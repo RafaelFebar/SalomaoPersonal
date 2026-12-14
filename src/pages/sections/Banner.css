@@ -1,0 +1,141 @@
+/* ==================== BANNER ==================== */
+.banner {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  background:
+    radial-gradient(70% 90% at 78% 20%, rgba(238, 90, 36, 0.14), transparent 60%),
+    linear-gradient(160deg, var(--color-graphite) 0%, var(--color-ink) 70%);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+/* Foto do Pedro: versão vertical no celular, horizontal a partir de 900px */
+.banner__foto {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink) url('/Banner/banner-mobile.webp') center top / cover no-repeat;
+}
+
+/* Véu preto na foto toda, reforçado no topo (cabeçalho) e na metade de baixo (frase e botão) */
+.banner__foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14, 14, 14, 0.7) 0%, rgba(14, 14, 14, 0) 22%),
+    linear-gradient(0deg, rgba(14, 14, 14, 1) 0%, rgba(14, 14, 14, 0.85) 32%, rgba(14, 14, 14, 0) 68%),
+    rgba(14, 14, 14, 0.35);
+}
+
+@media (min-width: 900px) {
+  .banner__foto {
+    background: var(--color-ink) url('/Banner/banner-desktop.webp') right center / auto 100% no-repeat;
+  }
+
+  /* Escurece a esquerda (texto), o topo (cabeçalho) e a base, sem tocar no Pedro */
+  .banner__foto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(14, 14, 14, 0.9) 0%, rgba(14, 14, 14, 0.6) 32%, rgba(14, 14, 14, 0) 58%),
+      linear-gradient(180deg, rgba(14, 14, 14, 0.55) 0%, rgba(14, 14, 14, 0) 22%),
+      linear-gradient(0deg, rgba(14, 14, 14, 0.45) 0%, rgba(14, 14, 14, 0) 28%),
+      rgba(14, 14, 14, 0.3);
+  }
+}
+
+@media (min-width: 900px) and (max-aspect-ratio: 16/9) {
+  .banner__foto {
+    background-position: 78% center;
+    background-size: cover;
+  }
+}
+
+.banner__conteudo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 120px;
+  padding-bottom: 64px;
+}
+
+/* ── Topo ── */
+.banner__topo {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.banner__rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.banner__ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-orange);
+  box-shadow: 0 0 0 4px rgba(238, 90, 36, 0.2);
+}
+
+/* ── Base ── */
+.banner__base {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.banner__frase {
+  max-width: 12ch;
+  font-size: clamp(56px, 8vw, 132px);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.banner__frase .accent {
+  text-transform: lowercase;
+  font-size: 1.08em;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (min-width: 1025px) {
+  .banner__conteudo {
+    padding-top: 152px;
+  }
+
+  .banner__topo {
+    font-size: 15px;
+  }
+
+  .banner__ponto {
+    width: 10px;
+    height: 10px;
+  }
+
+  .banner__frase {
+    font-size: clamp(72px, 6vw, 108px);
+  }
+}
+
+@media (max-width: 600px) {
+  .banner__topo {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .banner__frase {
+    font-size: clamp(48px, 14vw, 72px);
+  }
+}

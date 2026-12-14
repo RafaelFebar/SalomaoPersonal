@@ -1,0 +1,268 @@
+/* ==================== DEPOIMENTOS ==================== */
+.depoimentos {
+  background: var(--color-white);
+}
+
+/* ── Cabeçalho ── */
+.depoimentos__cabecalho {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 36px;
+}
+
+.depoimentos__titulo {
+  margin-top: 24px;
+  font-size: clamp(48px, 6.4vw, 108px);
+  text-transform: uppercase;
+}
+
+.depoimentos__titulo .accent {
+  text-transform: lowercase;
+  font-size: 1.05em;
+}
+
+.depoimentos__navegacao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.depoimentos__contador {
+  margin-right: 12px;
+  font-family: var(--font-title);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.depoimentos__contador span {
+  font-weight: 300;
+  color: var(--color-muted);
+}
+
+.depoimentos__seta {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  font-size: 18px;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.depoimentos__seta:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-white);
+}
+
+.depoimentos__seta:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+/* ── Palco ── */
+.depoimentos__palco {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(16px, 2vw, 32px);
+  padding: 44px 0 56px;
+  border-top: 1px solid var(--color-line);
+}
+
+.depoimentos__aspas {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: clamp(120px, 12vw, 200px);
+  line-height: 0.7;
+  color: var(--color-orange);
+}
+
+.depoimentos__figura {
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.depoimentos__texto {
+  max-width: 28ch;
+  font-family: var(--font-accent);
+  font-size: clamp(30px, 3.6vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.depoimentos__palavra {
+  display: inline-block;
+  white-space: pre;
+}
+
+.depoimentos__autor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+}
+
+.depoimentos__avatar {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  font-family: var(--font-title);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--color-white);
+}
+
+.depoimentos__autor-dados {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.depoimentos__nome {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.depoimentos__detalhe {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.depoimentos__resultado {
+  margin-left: auto;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(238, 90, 36, 0.1);
+  font-family: var(--font-title);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--color-orange);
+}
+
+/* ── Barras de progresso ── */
+.depoimentos__barras {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.depoimentos__barra {
+  position: relative;
+  height: 20px;
+}
+
+.depoimentos__barra::before,
+.depoimentos__barra-cheia {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+}
+
+.depoimentos__barra::before {
+  background: var(--color-line);
+}
+
+.depoimentos__barra-cheia {
+  background: var(--color-orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.depoimentos__barra.is-vista .depoimentos__barra-cheia {
+  transform: scaleX(1);
+  background: var(--color-ink);
+}
+
+.depoimentos__barra:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depoimentos__barra.is-atual .depoimentos__barra-cheia {
+    transform: scaleX(1);
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (min-width: 1025px) {
+  .depoimentos__avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 22px;
+  }
+
+  .depoimentos__autor-dados {
+    gap: 6px;
+  }
+
+  .depoimentos__nome {
+    font-size: 22px;
+  }
+
+  .depoimentos__detalhe {
+    font-size: 17px;
+  }
+
+  .depoimentos__resultado {
+    padding: 12px 24px;
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 900px) {
+  .depoimentos__palco {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .depoimentos__aspas {
+    font-size: 140px;
+    height: 80px;
+  }
+
+  .depoimentos__figura {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .depoimentos__cabecalho {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+
+  .depoimentos__navegacao {
+    width: 100%;
+  }
+
+  .depoimentos__contador {
+    margin-right: auto;
+  }
+
+  .depoimentos__resultado {
+    margin-left: 0;
+  }
+}

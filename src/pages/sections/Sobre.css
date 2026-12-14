@@ -1,0 +1,330 @@
+/* ==================== SOBRE ==================== */
+.sobre {
+  background: var(--color-white);
+}
+
+/* ── Manifesto ── */
+.sobre__manifesto {
+  margin: 48px 0 120px;
+  max-width: 16ch;
+  font-size: clamp(44px, 8.2vw, 140px);
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.sobre__palavra.accent {
+  text-transform: lowercase;
+  font-size: 1.08em;
+  line-height: 0;
+}
+
+/* ── Grid ── */
+.sobre__grid {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(48px, 8vw, 140px);
+  align-items: start;
+}
+
+/* ── Foto ── */
+.sobre__foto-mascara {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-graphite);
+}
+
+.sobre__foto-midia {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.sobre__foto-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background:
+    radial-gradient(120% 80% at 20% 10%, rgba(255, 255, 255, 0.08), transparent 60%),
+    var(--color-graphite);
+}
+
+.sobre__foto-monograma {
+  font-family: var(--font-title);
+  font-stretch: 75%;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(120px, 14vw, 220px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+}
+
+.sobre__foto-aviso {
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.sobre__foto-legenda {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* ── Conteúdo ── */
+.sobre__conteudo {
+  padding-top: clamp(0px, 6vw, 96px);
+}
+
+.sobre__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 52ch;
+}
+
+.sobre__paragrafo {
+  font-size: 17px;
+  font-weight: 300;
+}
+
+.sobre__paragrafo:first-child {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+/* ── Credenciais ── */
+.sobre__credenciais {
+  margin-top: 64px;
+}
+
+.sobre__credencial {
+  position: relative;
+  padding: 20px 0;
+}
+
+.sobre__credencial:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.sobre__credencial-linha {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.sobre__credencial-conteudo {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  align-items: baseline;
+}
+
+.sobre__credencial dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-orange);
+}
+
+.sobre__credencial dd {
+  font-size: 16px;
+  color: var(--color-ink);
+}
+
+.sobre__credencial dd .accent {
+  font-size: 1.45em;
+  line-height: 1;
+}
+
+.sobre__assinatura {
+  display: inline-block;
+  margin-top: 48px;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 44px;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+/* ── Números ── */
+.sobre__numeros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 140px;
+  border-top: 1px solid var(--color-line);
+}
+
+.sobre__numero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 20px 0;
+  text-align: center;
+  font-family: var(--font-title);
+  font-stretch: 75%;
+  font-weight: 200;
+  font-size: clamp(80px, 10vw, 168px);
+  color: var(--color-ink);
+}
+
+.sobre__numero-divisor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--color-line);
+}
+
+.sobre__numero-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1em;
+  color: var(--color-orange);
+}
+
+.sobre__numero-icone svg {
+  width: 0.7em;
+  height: 0.7em;
+  stroke-width: 1.4;
+}
+
+.sobre__numero-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  font-stretch: normal;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (min-width: 1025px) {
+  .sobre__manifesto {
+    font-size: clamp(64px, 6.2vw, 112px);
+  }
+
+  .sobre__foto-aviso {
+    font-size: 13px;
+  }
+
+  .sobre__foto-legenda {
+    font-size: 14px;
+  }
+
+  .sobre__texto {
+    gap: 30px;
+    max-width: 56ch;
+  }
+
+  .sobre__paragrafo {
+    font-size: 21px;
+  }
+
+  .sobre__paragrafo:first-child {
+    font-size: 27px;
+    line-height: 1.5;
+  }
+
+  .sobre__credencial {
+    padding: 26px 0;
+  }
+
+  .sobre__credencial-conteudo {
+    grid-template-columns: 210px 1fr;
+  }
+
+  .sobre__credencial dt {
+    font-size: 15px;
+  }
+
+  .sobre__credencial dd {
+    font-size: 21px;
+  }
+
+  .sobre__assinatura {
+    font-size: 56px;
+  }
+
+  .sobre__numero-label {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .sobre__credencial-conteudo {
+    grid-template-columns: 130px 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sobre__manifesto {
+    margin: 32px 0 64px;
+  }
+
+  .sobre__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .sobre__conteudo {
+    padding-top: 0;
+  }
+
+  .sobre__paragrafo:first-child {
+    font-size: 18px;
+  }
+
+  .sobre__credenciais {
+    margin-top: 40px;
+  }
+
+  .sobre__credencial-conteudo {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .sobre__assinatura {
+    font-size: 36px;
+  }
+
+  .sobre__numeros {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 80px;
+  }
+
+  .sobre__numero {
+    padding: 32px 12px;
+    font-size: clamp(64px, 18vw, 96px);
+  }
+
+  .sobre__numero:nth-child(odd) .sobre__numero-divisor {
+    display: none;
+  }
+
+  .sobre__numero:nth-child(3) {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--color-line);
+  }
+}

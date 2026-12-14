@@ -1,0 +1,69 @@
+/* ==================== LOGO ==================== */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: currentColor;
+}
+
+.logo__simbolo {
+  position: relative;
+  display: block;
+  height: 32px;
+  aspect-ratio: 480 / 136;
+}
+
+.logo__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity var(--transition-mid);
+}
+
+.logo--escuro .logo__img--claro,
+.logo--claro .logo__img--original {
+  opacity: 0;
+}
+
+.logo__nome {
+  padding-left: 14px;
+  border-left: 1px solid currentColor;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.logo-completa {
+  display: block;
+  width: 220px;
+  height: auto;
+}
+
+@media (min-width: 1025px) {
+  .logo {
+    gap: 18px;
+  }
+
+  .logo__simbolo {
+    height: 44px;
+  }
+
+  .logo__nome {
+    padding-left: 18px;
+    font-size: 13px;
+  }
+
+  .logo-completa {
+    width: 260px;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo__nome {
+    display: none;
+  }
+}

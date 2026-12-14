@@ -1,0 +1,388 @@
+/* ==================== PLANOS ==================== */
+.planos {
+  background: var(--color-paper);
+}
+
+/* ── Cabeçalho ── */
+.planos__cabecalho {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 400px);
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 56px;
+}
+
+.planos__titulo {
+  margin-top: 24px;
+  font-size: clamp(56px, 8vw, 136px);
+  text-transform: uppercase;
+}
+
+.planos__titulo .accent {
+  text-transform: lowercase;
+  font-size: 1.05em;
+}
+
+.planos__lado {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.planos__intro {
+  font-size: 16px;
+  font-weight: 300;
+}
+
+/* ── Seletor Presencial | Online ── */
+.planos__seletor {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 6px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-white);
+}
+
+.planos__seletor-indicador {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc(50% - 6px);
+  border-radius: 999px;
+  background: var(--color-ink);
+  transition: transform var(--transition-mid);
+}
+
+.planos__seletor[data-indice='1'] .planos__seletor-indicador {
+  transform: translateX(100%);
+}
+
+.planos__seletor-opcao {
+  position: relative;
+  padding: 14px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  transition: color var(--transition-mid);
+}
+
+.planos__seletor-opcao.is-ativa {
+  color: var(--color-white);
+}
+
+.planos__seletor-opcao:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* ── Cards ── */
+.planos__lista {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas), 1fr);
+  gap: 16px;
+}
+
+.planos__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 32px 32px;
+  border: 1px solid var(--color-line);
+  background: var(--color-white);
+  overflow: hidden;
+  transition: border-color var(--transition-mid);
+}
+
+.planos__card:hover {
+  border-color: var(--color-ink);
+}
+
+.planos__card.planos__card--escolhido {
+  border-color: var(--color-success);
+  box-shadow: inset 0 0 0 1px var(--color-success);
+}
+
+.planos__card--escuro {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+/* Brilho que segue o mouse nos cards escuros */
+.planos__card--escuro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(238, 90, 36, 0.22), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-mid);
+  pointer-events: none;
+}
+
+.planos__card--escuro:hover::before {
+  opacity: 1;
+}
+
+.planos__card > * {
+  position: relative;
+}
+
+.planos__nome {
+  font-size: 28px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.planos__card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+  margin-top: 6px;
+}
+
+.planos__selo {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--color-orange);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-white);
+}
+
+.planos__frequencia {
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+
+.planos__card--escuro .planos__frequencia {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ── Preço ── */
+.planos__preco {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 32px 0 28px;
+  font-family: var(--font-title);
+  font-stretch: 75%;
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.planos__card--escuro .planos__preco {
+  color: var(--color-white);
+}
+
+.planos__preco-moeda {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.planos__numero {
+  font-size: clamp(56px, 5vw, 76px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.planos__preco-sufixo {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.planos__card--destaque .planos__preco-moeda,
+.planos__card--destaque .planos__numero {
+  color: var(--color-orange);
+}
+
+.planos__card--escuro .planos__preco-sufixo {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ── Benefícios ── */
+.planos__beneficios {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 28px;
+  margin-bottom: 36px;
+  border-top: 1px solid var(--color-line);
+  font-size: 15px;
+}
+
+.planos__card--escuro .planos__beneficios {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.planos__beneficios li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.planos__beneficios svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  font-size: 16px;
+  color: var(--color-orange);
+}
+
+.planos__botao {
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.planos__botao.botao--sucesso {
+  padding-left: 22px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.planos__nota {
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planos__seletor-indicador,
+  .planos__seletor-opcao,
+  .planos__card {
+    transition: none;
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (min-width: 1025px) {
+  .planos__intro {
+    font-size: 21px;
+  }
+
+  .planos__seletor-opcao {
+    padding: 17px 24px;
+    font-size: 14px;
+  }
+
+  .planos__nome,
+  .planos__frequencia {
+    white-space: nowrap;
+  }
+
+  .planos__beneficios {
+    font-size: 17px;
+  }
+
+  .planos__botao {
+    padding-left: 24px;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+  }
+
+  .planos__nota {
+    margin-top: 32px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .planos__lista {
+    gap: 20px;
+  }
+
+  .planos__card {
+    padding: 48px 36px 36px;
+  }
+
+  .planos__nome {
+    font-size: 32px;
+  }
+
+  .planos__card-meta {
+    margin-top: 8px;
+  }
+
+  .planos__frequencia {
+    font-size: 17px;
+  }
+
+  .planos__selo {
+    font-size: 12px;
+  }
+
+  .planos__preco {
+    margin: 40px 0 32px;
+  }
+
+  .planos__preco-moeda {
+    font-size: 26px;
+  }
+
+  .planos__numero {
+    font-size: clamp(76px, 5vw, 88px);
+  }
+
+  .planos__preco-sufixo {
+    font-size: 16px;
+  }
+
+  .planos__beneficios {
+    gap: 16px;
+    padding-top: 32px;
+    margin-bottom: 44px;
+    font-size: 18px;
+  }
+
+  .planos__beneficios svg {
+    margin-top: 4px;
+    font-size: 18px;
+  }
+
+  .planos__botao.botao--sucesso {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .planos__lista {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .planos__cabecalho {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+}
+
+/* Celular: cards se empilham como um baralho durante a rolagem */
+@media (max-width: 768px) {
+  .planos__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .planos__card {
+    position: sticky;
+    top: calc(88px + var(--i) * 14px);
+    padding: 32px 24px 24px;
+    box-shadow: 0 -12px 32px rgba(14, 14, 14, 0.06);
+  }
+}
