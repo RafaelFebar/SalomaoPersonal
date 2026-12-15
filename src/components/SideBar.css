@@ -29,15 +29,15 @@
   position: absolute;
   top: 0;
   right: 0;
+  bottom: 0;
   display: flex;
   flex-direction: column;
   width: min(480px, 100%);
-  height: 100%;
-  height: 100dvh;
+  /* O fundo vai até a borda (atrás da barra do Safari), mas o conteúdo para acima dela */
   padding:
     calc(28px + env(safe-area-inset-top))
     max(clamp(24px, 3vw, 40px), env(safe-area-inset-right))
-    calc(32px + env(safe-area-inset-bottom))
+    calc(32px + env(safe-area-inset-bottom) + (100lvh - 100dvh))
     clamp(24px, 3vw, 40px);
   background: var(--color-ink);
   color: var(--color-white);
@@ -240,6 +240,16 @@
 @media (max-width: 480px) {
   .menu-lateral__info {
     grid-template-columns: 1fr;
+  }
+
+  /* O Safari só pinta a faixa do relógio com a cor de um elemento fixo de fundo sólido */
+  .menu-lateral {
+    transition: visibility 0s linear 0.7s, background-color 0s;
+  }
+
+  .menu-lateral.is-aberto {
+    background-color: var(--color-ink);
+    transition: visibility 0s, background-color 0.2s linear 0.5s;
   }
 }
 

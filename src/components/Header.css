@@ -14,9 +14,9 @@
     box-shadow var(--transition-mid);
 }
 
+/* Fundo sólido: com transparência o Safari do iOS não estende a cor para a faixa do relógio */
 .cabecalho.is-solido {
-  background: rgba(246, 245, 242, 0.94);
-  backdrop-filter: blur(14px);
+  background: var(--color-paper);
   box-shadow: 0 1px 0 var(--color-line);
   color: var(--color-ink);
 }
