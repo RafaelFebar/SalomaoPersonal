@@ -14,11 +14,22 @@
     box-shadow var(--transition-mid);
 }
 
-/* Fundo sólido: com transparência o Safari do iOS não estende a cor para a faixa do relógio */
 .cabecalho.is-solido {
-  background: var(--color-paper);
+  background: rgba(246, 245, 242, 0.94);
+  backdrop-filter: blur(14px);
   box-shadow: 0 1px 0 var(--color-line);
   color: var(--color-ink);
+}
+
+/* Transparente sobre o banner: sem receber toques, o Safari ignora o cabeçalho e
+   mostra a foto atrás do relógio em vez de congelar uma cor qualquer */
+.cabecalho:not(.is-solido) {
+  pointer-events: none;
+}
+
+.cabecalho:not(.is-solido) a,
+.cabecalho:not(.is-solido) button {
+  pointer-events: auto;
 }
 
 .cabecalho.is-escondido {

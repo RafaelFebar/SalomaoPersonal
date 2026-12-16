@@ -241,15 +241,34 @@
   .menu-lateral__info {
     grid-template-columns: 1fr;
   }
+}
 
-  /* O Safari só pinta a faixa do relógio com a cor de um elemento fixo de fundo sólido */
-  .menu-lateral {
-    transition: visibility 0s linear 0.7s, background-color 0s;
-  }
+/* Faixas finas que o Safari do iOS lê para pintar de preto a área do notch e a da
+   barra de endereço. Precisam ter mais de 10px, cor de fundo e ficar no topo da pilha. */
+.menu-lateral__faixa {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 12px;
+  background-color: var(--color-ink);
+  opacity: 0.12;
+  pointer-events: none;
+}
 
-  .menu-lateral.is-aberto {
-    background-color: var(--color-ink);
-    transition: visibility 0s, background-color 0.2s linear 0.5s;
+.menu-lateral__faixa--topo {
+  top: 0;
+}
+
+.menu-lateral__faixa--base {
+  bottom: 0;
+}
+
+/* Só no celular o painel ocupa a largura toda; em telas maiores o fundo escurecido fica visível */
+@media (max-width: 480px) {
+  .menu-lateral__faixa {
+    display: block;
   }
 }
 

@@ -94,6 +94,9 @@ const SideBar = ({ aberto, onFechar }) => {
           </Button>
         </div>
       </aside>
+
+      <span className="menu-lateral__faixa menu-lateral__faixa--topo" aria-hidden="true" />
+      <span className="menu-lateral__faixa menu-lateral__faixa--base" aria-hidden="true" />
     </div>
   )
 }
